@@ -14,4 +14,6 @@ For an update-compatible signed release, supply `OBD_KEYSTORE` and `OBD_SIGN_PAS
 
 The private AWS distribution contains the signed APK. The Android app works offline and requires no cloud account. Owner-initiated sharing is the only export path.
 
-Live vehicle capture awaits identification of the original app or a documented adapter transport and a supervised stationary test of Mode 01 PIDs 42 and 0C. The pilot has no Bluetooth command path. Synthetic values have no diagnostic significance. A real export and readback are needed before setting up external review.
+The identified device family is JioMotive JCR 1440 with the JioThings Android app. Jio documents eSIM connectivity and an in-car Wi-Fi hotspot. We have not verified a supported third-party local diagnostic interface or a timestamped voltage and RPM export for this model. See the [manufacturer FAQ](https://www.jio.com/jcms/jiomotive/faqs/).
+
+Live vehicle capture requires a documented data source and a supervised stationary validation of control-module voltage and RPM. The pilot has no Bluetooth command path. Synthetic values have no diagnostic significance. A real export and readback are needed before setting up external review.
