@@ -1,0 +1,26 @@
+plugins { id 'com.android.application' version '9.2.0' }
+android {
+    namespace 'org.obdlogger.pilot'
+    compileSdk = 37
+    defaultConfig {
+        applicationId 'org.obdlogger.pilot'
+        minSdk = 31
+        targetSdk = 35
+        versionCode = 1
+        versionName = '0.1.0'
+        testInstrumentationRunner 'org.obdlogger.pilot.PilotCheck'
+    }
+    if (System.getenv('OBD_KEYSTORE') && System.getenv('OBD_SIGN_PASS')) {
+        signingConfigs {
+            pilot {
+                storeFile file(System.getenv('OBD_KEYSTORE'))
+                storePassword System.getenv('OBD_SIGN_PASS')
+                keyAlias 'obdlogger'
+                keyPassword System.getenv('OBD_SIGN_PASS')
+            }
+        }
+        buildTypes.release.signingConfig = signingConfigs.pilot
+        testBuildType 'release'
+    }
+}
+dependencies { implementation 'androidx.core:core:1.13.0' }
